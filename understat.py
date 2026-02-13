@@ -20,8 +20,8 @@ def get_data(url):
             filtered_scripts += [script]
     return scripts
 
-def get_epl_data():
-    scripts = get_data("https://understat.com/league/EPL/2021")
+def get_epl_data(season_start_year=2021):
+    scripts = get_data("https://understat.com/league/EPL/" + str(season_start_year))
     teamData = {}
     playerData = {}
     for script in scripts:
@@ -61,8 +61,8 @@ def get_player_data(id):
                 groupsData = json.loads(decoded_content)
     return matchesData, shotsData, groupsData
 
-def parse_epl_data(outfile_base):
-    teamData,playerData = get_epl_data()
+def parse_epl_data(outfile_base, season_start_year=2021):
+    teamData,playerData = get_epl_data(season_start_year)
     new_team_data = []
     for t,v in teamData.items():
         new_team_data += [v]
